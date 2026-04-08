@@ -4,6 +4,8 @@
     [PSCustomObject] $Configuration
 )
 
+$config = $Configuration
+
 Write-Output "Starting Disk Performance Test"
 Write-Output "Root Folder: $RootFolder"
 Write-Output "Log Directory: $LogDirectory"
@@ -175,7 +177,7 @@ try {
         $ReadResult = Read-Files -workingFolder $config.GlobalSettings.workingFolder
         Write-Host "Reading $($config.Tests.$test.numberOfFiles) at $($config.Tests.$test.fileSize) size, took $ReadResult (ms)"
         $compressionResults = foreach ($compressionlevel in $(5, 7, 9)) {
-            $compressResult = Run-Compression -action compress -location $config.GlobalSettings.workingFolder -compressionLevel 5
+            $compressResult = Run-Compression -action compress -location $config.GlobalSettings.workingFolder -compressionLevel $compressionlevel
             Write-Host "Compressing $($config.Tests.$test.numberOfFiles) files at $($config.Tests.$test.fileSize) size, took $compressResult (ms) with $compressionlevel compression level"
             $decompressResult = Run-Compression -action decompress -location $config.GlobalSettings.workingFolder
             Write-Host "Decompressing $($config.Tests.$test.numberOfFiles) files at $($config.Tests.$test.fileSize) size, took $decompressResult (ms) with $compressionlevel compression level"
