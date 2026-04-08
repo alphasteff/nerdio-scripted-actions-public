@@ -55,7 +55,7 @@ try {
 
     if ($identity) {
         Write-Output "Removing user-assigned managed identity $UserManagedIdentityName"
-        Remove-AzUserAssignedIdentity -ResourceGroupName $NMEResourceGroupName -Name $UserManagedIdentityName -Force -ErrorAction Continue
+        Remove-AzUserAssignedIdentity -ResourceGroupName $ResourceGroupName -Name $UserManagedIdentityName -Force -ErrorAction Continue
     }
     Throw $_
 }
