@@ -132,6 +132,13 @@ try {
     if (!(Test-Path "C:\Program Files\7-Zip\7z.exe")) {
         try {
             Invoke-WebRequest -UseBasicParsing -Uri "https://www.7-zip.org/a/7z2301-x64.exe" -Method Get -OutFile "$RootFolder\7z.exe"
+            # Verify 7-Zip installer integrity before silent execution
+            $expectedHash = 'A7803233EEDB6A4B59B3024CCF9292A6FFFB94507DC998AA67C5B745D197A5DC'  # SHA256 of 7z2301-x64.exe
+            $actualHash = (Get-FileHash "$RootFolder\7z.exe" -Algorithm SHA256).Hash
+            if ($actualHash -ne $expectedHash) {
+                Remove-Item "$RootFolder\7z.exe" -Force -ErrorAction SilentlyContinue
+                throw "7-Zip installer hash mismatch. File may be corrupted or tampered with. Expected: $expectedHash, Got: $actualHash"
+            }
             $Process = Start-Process "$RootFolder\7z.exe" -ArgumentList "/S" -PassThru
         } catch {
             Write-Error "Could not download or install 7Zip"

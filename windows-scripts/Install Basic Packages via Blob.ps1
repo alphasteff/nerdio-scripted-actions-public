@@ -160,7 +160,10 @@ ForEach ($Script in $Scripts) {
     $ScriptArguemts = $Script.Arguments
 
     Write-PSFMessage -Level Host -Message ("Download Script: " + $ScriptName)
-    Get-AzStorageBlobContent -Blob $ScriptName -Container $containerName -Destination "$InstallDirectory\$ScriptName" -Context $ctx -Force -ErrorAction SilentlyContinue
+    Get-AzStorageBlobContent -Blob $ScriptName -Container $containerName -Destination "$InstallDirectory\$ScriptName" -Context $ctx -Force -ErrorAction Stop
+    if (-not (Test-Path "$InstallDirectory\$ScriptName")) {
+        throw "Download fehlgeschlagen: Datei '$ScriptName' nicht gefunden nach Get-AzStorageBlobContent"
+    }
 
     Write-PSFMessage -Level Host -Message ("Execute Script: " + "$InstallDirectory\$ScriptName")
     & "$InstallDirectory\$ScriptName" @ScriptArguemts
@@ -175,7 +178,10 @@ ForEach ($ZipFile in $ZipFiles) {
     $File = $ScriptArchiv + '.zip'
 
     Write-PSFMessage -Level Host -Message ("Download File: " + $File)
-    Get-AzStorageBlobContent -Blob $File -Container $containerName -Destination "$InstallDirectory\$File" -Context $ctx -Force -ErrorAction SilentlyContinue
+    Get-AzStorageBlobContent -Blob $File -Container $containerName -Destination "$InstallDirectory\$File" -Context $ctx -Force -ErrorAction Stop
+    if (-not (Test-Path "$InstallDirectory\$File")) {
+        throw "Download fehlgeschlagen: Datei '$File' nicht gefunden nach Get-AzStorageBlobContent"
+    }
     Start-Unzip "$InstallDirectory\$File" "$InstallDirectory\$FolderName"
 
     Write-PSFMessage -Level Host -Message ("Execute Script: " + "$InstallDirectory\$FolderName\$ScriptName")

@@ -222,13 +222,13 @@ Try {
     ForEach ($DataFile in $DataFiles) {
         Write-Output "Downloading $($DataFile.Name)"
         $FileName = $DataFile.Name
-        Get-AzStorageBlobContent -Blob $FileName -Container $containerDataName -Destination "$InstallDirectory\$FileName" -Context $ctxData -Force -ErrorAction SilentlyContinue
+        Get-AzStorageBlobContent -Blob $FileName -Container $containerDataName -Destination "$InstallDirectory\$FileName" -Context $ctxData -Force -ErrorAction Stop
     }
 
     ForEach ($BinaryFile in $BinaryFiles) {
         Write-Output "Downloading $($BinaryFile.Name)"
         $FileName = $BinaryFile.Name
-        Get-AzStorageBlobContent -Blob $FileName -Container $containerBinName -Destination "$InstallDirectory\$FileName" -Context $ctxBin -Force -ErrorAction SilentlyContinue
+        Get-AzStorageBlobContent -Blob $FileName -Container $containerBinName -Destination "$InstallDirectory\$FileName" -Context $ctxBin -Force -ErrorAction Stop
     }
 
     ForEach ($Script in $Scripts) {
@@ -237,7 +237,10 @@ Try {
         $ScriptName = $Script.Script
         $ScriptArguemts = $Script.Arguments
 
-        Get-AzStorageBlobContent -Blob $ScriptName -Container $containerDataName -Destination "$InstallDirectory\$ScriptName" -Context $ctxData -Force -ErrorAction SilentlyContinue
+        Get-AzStorageBlobContent -Blob $ScriptName -Container $containerDataName -Destination "$InstallDirectory\$ScriptName" -Context $ctxData -Force -ErrorAction Stop
+        if (-not (Test-Path "$InstallDirectory\$ScriptName")) {
+            throw "Download fehlgeschlagen: Datei '$ScriptName' nicht gefunden nach Get-AzStorageBlobContent"
+        }
 
         & "$InstallDirectory\$ScriptName" @ScriptArguemts
     }
@@ -253,7 +256,10 @@ Try {
         $FolderName = $ScriptArchiv
         $File = $ScriptArchiv + '.zip'
 
-        Get-AzStorageBlobContent -Blob $File -Container $containerBinName -Destination "$InstallDirectory\$File" -Context $ctxBin -Force -ErrorAction SilentlyContinue
+        Get-AzStorageBlobContent -Blob $File -Container $containerBinName -Destination "$InstallDirectory\$File" -Context $ctxBin -Force -ErrorAction Stop
+        if (-not (Test-Path "$InstallDirectory\$File")) {
+            throw "Download fehlgeschlagen: Datei '$File' nicht gefunden nach Get-AzStorageBlobContent"
+        }
         Start-Unzip "$InstallDirectory\$File" "$InstallDirectory\$FolderName"
 
         & "$InstallDirectory\$FolderName\$ScriptName" @ScriptArguemts
