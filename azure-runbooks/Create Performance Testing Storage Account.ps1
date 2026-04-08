@@ -60,7 +60,7 @@ $BinContainerName = $BinContainerName.ToLower()
 try {
     # Creating the storage account
     Write-Output "Create storage account"
-    $storageAccount = New-AzStorageAccount -ResourceGroupName $ResourceGroupName -Name $StorageAccountName -Location $NMELocation -SkuName $SkuName -Kind StorageV2 -EnableHttpsTrafficOnly $true -AllowBlobPublicAccess $true -PublicNetworkAccess Enabled -ErrorAction Stop
+    $storageAccount = New-AzStorageAccount -ResourceGroupName $ResourceGroupName -Name $StorageAccountName -Location $NMELocation -SkuName $SkuName -Kind StorageV2 -EnableHttpsTrafficOnly $true -AllowBlobPublicAccess $false -PublicNetworkAccess Enabled -MinimumTlsVersion TLS1_2 -ErrorAction Stop
 
     # Create a container for the deloyment scripts
     Write-Output "Create container for results data"
@@ -68,11 +68,11 @@ try {
 
     # Create a container for the prerequisites
     Write-Output "Create container for prerequisites"
-    $dataContainer = New-AzStorageContainer -Name $DataContainerName -Permission Blob -Context $storageAccount.Context -ErrorAction Stop
+    $dataContainer = New-AzStorageContainer -Name $DataContainerName -Permission Off -Context $storageAccount.Context -ErrorAction Stop
 
     # Create a container for the binaries
     Write-Output "Create container for binaries"
-    $binContainer = New-AzStorageContainer -Name $BinContainerName -Permission Blob -Context $storageAccount.Context -ErrorAction Stop
+    $binContainer = New-AzStorageContainer -Name $BinContainerName -Permission Off -Context $storageAccount.Context -ErrorAction Stop
 
     # Create Output for export the information
     $Output = "{`"name`":`"$StorageAccountName`",`"resourceGroup`":`"$ResourceGroupName`",`"subscriptionid`":`"$SubscriptionId`",`"results`":`"$ResultsContainerName`",`"data`":`"$DataContainerName`",`"bin`":`"$BinContainerName`"}"

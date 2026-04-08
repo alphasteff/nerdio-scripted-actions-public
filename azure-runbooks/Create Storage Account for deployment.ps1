@@ -54,7 +54,7 @@ $PrerequisiteName = $PrerequisiteName.ToLower()
 try {
     # Creating the storage account
     Write-Output "Create storage account"
-    $storageAccount = New-AzStorageAccount -ResourceGroupName $ResourceGroupName -Name $StorageAccountName -Location $NMELocation -SkuName $SkuName -Kind StorageV2 -EnableHttpsTrafficOnly $true -AllowBlobPublicAccess $true -PublicNetworkAccess Enabled -ErrorAction Stop
+    $storageAccount = New-AzStorageAccount -ResourceGroupName $ResourceGroupName -Name $StorageAccountName -Location $NMELocation -SkuName $SkuName -Kind StorageV2 -EnableHttpsTrafficOnly $true -AllowBlobPublicAccess $false -PublicNetworkAccess Enabled -MinimumTlsVersion TLS1_2 -ErrorAction Stop
 
     # Create a container for the deloyment scripts
     Write-Output "Create container for deployment scripts"
@@ -62,7 +62,7 @@ try {
 
     # Create a container for the prerequisites
     Write-Output "Create container for prerequisites"
-    $prerequisiteContainer = New-AzStorageContainer -Name $PrerequisiteName -Permission Blob -Context $storageAccount.Context -ErrorAction Stop
+    $prerequisiteContainer = New-AzStorageContainer -Name $PrerequisiteName -Permission Off -Context $storageAccount.Context -ErrorAction Stop
 
     # Create Output for export the information
     $Output = "{`"name`":`"$StorageAccountName`",`"resourceGroup`":`"$ResourceGroupName`",`"subscriptionid`":`"$SubscriptionId`",`"container`":`"$DeploymentContainerName`"}"
