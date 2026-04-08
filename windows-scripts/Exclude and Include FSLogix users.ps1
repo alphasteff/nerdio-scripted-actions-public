@@ -12,6 +12,12 @@ It is also possible to include users by adding them to the IncludeList.
 
 $ErrorActionPreference = 'Stop'
 
+function Test-ValidLocalPrincipal {
+    param([string]$Name)
+    # Allow: domain\user, user@domain, plain username, SID format
+    return ($Name -match '^[a-zA-Z0-9][a-zA-Z0-9\s\._\-\\@]{0,254}$') -and ($Name.Length -le 256)
+}
+
 $exclude = @()
 $include = @()
 
@@ -36,8 +42,14 @@ Write-Output ("Include users: " + ($include | Out-String))
 If (![string]::IsNullOrEmpty($exclude)) {
     Write-Output ("Add users to Exclude Groups: " + ($exclude | Out-String))
     try {
-        Add-LocalGroupMember -Group "FSLogix ODFC Exclude List" -Member $exclude -ErrorAction SilentlyContinue
-        Add-LocalGroupMember -Group "FSLogix Profile Exclude List" -Member $exclude -ErrorAction SilentlyContinue
+        $validatedExclude = $exclude | Where-Object {
+            if (Test-ValidLocalPrincipal -Name $_) { $true }
+            else { Write-Output "Skipping invalid principal name: '$_'"; $false }
+        }
+        if ($validatedExclude.Count -gt 0) {
+            Add-LocalGroupMember -Group "FSLogix ODFC Exclude List" -Member $validatedExclude -ErrorAction SilentlyContinue
+            Add-LocalGroupMember -Group "FSLogix Profile Exclude List" -Member $validatedExclude -ErrorAction SilentlyContinue
+        }
 
     } catch {
         $ErrorActionPreference = 'Continue'
@@ -61,8 +73,14 @@ If (![string]::IsNullOrEmpty($include)) {
 
     Write-Output ("Add users to Include Groups: " + ($include | Out-String))
     try {
-        Add-LocalGroupMember -Group "FSLogix ODFC Include List" -Member $include -ErrorAction SilentlyContinue
-        Add-LocalGroupMember -Group "FSLogix Profile Include List" -Member $include -ErrorAction SilentlyContinue
+        $validatedInclude = $include | Where-Object {
+            if (Test-ValidLocalPrincipal -Name $_) { $true }
+            else { Write-Output "Skipping invalid principal name: '$_'"; $false }
+        }
+        if ($validatedInclude.Count -gt 0) {
+            Add-LocalGroupMember -Group "FSLogix ODFC Include List" -Member $validatedInclude -ErrorAction SilentlyContinue
+            Add-LocalGroupMember -Group "FSLogix Profile Include List" -Member $validatedInclude -ErrorAction SilentlyContinue
+        }
 
     } catch {
         $ErrorActionPreference = 'Continue'
