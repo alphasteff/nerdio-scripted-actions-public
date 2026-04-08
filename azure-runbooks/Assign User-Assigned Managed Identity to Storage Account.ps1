@@ -90,7 +90,7 @@ try {
 
     # $objIdentity.ObjectId does not work, use $objIdentity.PrincipalId
     Write-Output ("Assign user-assigned managed identity " + $objIdentity.Name + " to storage account " + $objStorageAccount.StorageAccountName)
-    New-AzRoleAssignment -ObjectId $objIdentity.PrincipalId -Scope $objStorageAccount.Id -RoleDefinitionName  "Storage Account Contributor"
+    New-AzRoleAssignment -ObjectId $objIdentity.PrincipalId -Scope $objStorageAccount.Id -RoleDefinitionName 'Storage Blob Data Contributor'
 
 } catch {
     $ErrorActionPreference = 'Continue'
