@@ -272,9 +272,8 @@ try {
     if ($cdromD) {
         Write-Log 'CD-ROM detected on D:, removing drive letter'
         try {
-            $drive = Get-WmiObject -Class Win32_Volume -Filter "DriveLetter='D:'"
-            $drive.DriveLetter = $null
-            $drive.Put() | Out-Null
+            $drive = Get-CimInstance -ClassName Win32_Volume -Filter "DriveLetter='D:'"
+            $drive | Set-CimInstance -Property @{ DriveLetter = $null }
             Write-Log 'Removed D: from CD-ROM'
             Start-Sleep -Seconds 2
         } catch {
