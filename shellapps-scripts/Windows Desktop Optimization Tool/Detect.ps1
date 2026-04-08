@@ -11,7 +11,7 @@ if (!(Test-Path $programRegistryPath)) {
 # Check if the instaled version has the correct value
 $installedVersion = (Get-ItemProperty -Path $programRegistryPath -Name 'InstalledVersion').InstalledVersion
 
-$Context.Log("InstalledVersion: " + $Context.TargetVersion)
+$Context.Log("InstalledVersion: " + $installedVersion)
 $Context.Log("TargetVersion: " + $Context.TargetVersion)
 
 if ($installedVersion -eq $Context.TargetVersion) {
