@@ -19,6 +19,11 @@ Use this script to create a user-assigned managed identity in the resource group
   "ResourceGroupName": {
     "Description": "Name of the resource group where the user assigned identity will be created.",
     "IsRequired": true
+  },
+  "OutputVariableName": {
+    "Description": "Name of the Nerdio Secure Variable to store the managed identity details.",
+    "IsRequired": true,
+    "DefaultValue": "DeployIdentity"
   }
 }
 #>
@@ -67,4 +72,4 @@ Write-Output "Subscription ID: $subscriptionId"
 Write-Output "Client ID: $clientId"
 Write-Output "Object ID: $objectId"
 
-Write-Output "Content of Secure Variable 'DeployIdentity' = $Output"
+Write-Output "Content of Secure Variable '$OutputVariableName' = $Output"

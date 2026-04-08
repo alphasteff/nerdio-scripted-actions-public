@@ -14,11 +14,16 @@ Use this script to create a user-assigned managed identity in the resource group
   "UserManagedIdentityName": {
     "Description": "Name of the user-assigned managed identity.",
     "IsRequired": true,
-    "DefaultValue": "uami-perfromancetesting-scripted-actions"
+    "DefaultValue": "uami-performancetesting-scripted-actions"
   },
   "ResourceGroupName": {
     "Description": "Name of the resource group where the user assigned identity will be created.",
     "IsRequired": true
+  },
+  "OutputVariableName": {
+    "Description": "Name of the Nerdio Secure Variable to store the managed identity details.",
+    "IsRequired": true,
+    "DefaultValue": "PerfTestIdentity"
   }
 }
 #>
@@ -67,4 +72,4 @@ Write-Output "Subscription ID: $subscriptionId"
 Write-Output "Client ID: $clientId"
 Write-Output "Object ID: $objectId"
 
-Write-Output "Content of Secure Variable 'PerfTestIdentity' = $Output"
+Write-Output "Content of Secure Variable '$OutputVariableName' = $Output"

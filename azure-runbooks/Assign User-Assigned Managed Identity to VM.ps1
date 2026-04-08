@@ -12,7 +12,15 @@ Requires:
 
 #>
 
-$ManagedIdentityVariable = 'DeployIdentity'
+<# Variables:
+{
+  "ManagedIdentityVariable": {
+    "Description": "Name of the Nerdio Secure Variable containing the managed identity details.",
+    "IsRequired": true,
+    "DefaultValue": "DeployIdentity"
+  }
+}
+#>
 
 $ErrorActionPreference = 'Stop'
 
@@ -43,10 +51,10 @@ try {
     Write-Output ("VM = {0}" -f ($vm | Out-String))
 
     If ($vm.Identity.Type -eq 'SystemAssigned') {
-        Write-Output ('System Assigned Identeity exists, add the User Assigned Identity.')
+        Write-Output ('System Assigned Identity exists, add the User Assigned Identity.')
         Update-AzVM -ResourceGroupName $AzureResourceGroupName -VM $vm -IdentityType "SystemAssignedUserAssigned" -IdentityId $umidentity.Id
     } ElseIf ($vm.Identity.Type -eq 'SystemAssignedUserAssigned') {
-        Write-Output ("System Assigned Identeity and User Assigned Identity exists, add an additional User Assigned Identity.")
+        Write-Output ("System Assigned Identity and User Assigned Identity exists, add an additional User Assigned Identity.")
 
         # Get the existing User Assigned Identities
         [array]$umidentities = $vm.Identity.UserAssignedIdentities.Keys
@@ -68,7 +76,7 @@ try {
             Update-AzVM -ResourceGroupName $AzureResourceGroupName -VM $vm -IdentityType "UserAssigned" -IdentityId $umidentities
         }
     } Else {
-        Write-Output ("System Assigned Identeity doesn't exists, add only the User Assigned Identity.")
+        Write-Output ("System Assigned Identity doesn't exists, add only the User Assigned Identity.")
         Update-AzVM -ResourceGroupName $AzureResourceGroupName -VM $vm -IdentityType "UserAssigned" -IdentityId $umidentity.Id
     }
 } catch {
