@@ -25,8 +25,8 @@ If (![string]::IsNullOrEmpty($SecureVars.FSLogixExcludeList)) {
 
 try {
     Write-Output ("Add users to Exclude Groups: " + ($exclude | Out-String))
-    Add-LocalGroupMember -Group "FSLogix ODFC Exclude List" -Member $exclude -ErrorAction SilentlyContinue
-    Add-LocalGroupMember -Group "FSLogix Profile Exclude List" -Member $exclude -ErrorAction SilentlyContinue
+    Add-LocalGroupMember -Group "FSLogix ODFC Exclude List" -Member $exclude -ErrorAction Stop
+    Add-LocalGroupMember -Group "FSLogix Profile Exclude List" -Member $exclude -ErrorAction Stop
 
 } catch {
     $ErrorActionPreference = 'Continue'

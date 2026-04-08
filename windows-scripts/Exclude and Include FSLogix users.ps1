@@ -36,8 +36,8 @@ Write-Output ("Include users: " + ($include | Out-String))
 If (![string]::IsNullOrEmpty($exclude)) {
     Write-Output ("Add users to Exclude Groups: " + ($exclude | Out-String))
     try {
-        Add-LocalGroupMember -Group "FSLogix ODFC Exclude List" -Member $exclude -ErrorAction SilentlyContinue
-        Add-LocalGroupMember -Group "FSLogix Profile Exclude List" -Member $exclude -ErrorAction SilentlyContinue
+        Add-LocalGroupMember -Group "FSLogix ODFC Exclude List" -Member $exclude -ErrorAction Stop
+        Add-LocalGroupMember -Group "FSLogix Profile Exclude List" -Member $exclude -ErrorAction Stop
 
     } catch {
         $ErrorActionPreference = 'Continue'
@@ -50,8 +50,8 @@ If (![string]::IsNullOrEmpty($exclude)) {
 If (![string]::IsNullOrEmpty($include)) {
     Write-Output ("Remove users from Include Groups: NT AUTHORITY\Everyone")
     try {
-        Remove-LocalGroupMember -Group "FSLogix ODFC Include List" -Member @('NT AUTHORITY\Everyone') -ErrorAction SilentlyContinue
-        Remove-LocalGroupMember -Group "FSLogix Profile Include List" -Member @('NT AUTHORITY\Everyone') -ErrorAction SilentlyContinue
+        Remove-LocalGroupMember -Group "FSLogix ODFC Include List" -Member @('NT AUTHORITY\Everyone') -ErrorAction Stop
+        Remove-LocalGroupMember -Group "FSLogix Profile Include List" -Member @('NT AUTHORITY\Everyone') -ErrorAction Stop
     } catch {
         $ErrorActionPreference = 'Continue'
         Write-Output "Encountered error. $_"
@@ -61,8 +61,8 @@ If (![string]::IsNullOrEmpty($include)) {
 
     Write-Output ("Add users to Include Groups: " + ($include | Out-String))
     try {
-        Add-LocalGroupMember -Group "FSLogix ODFC Include List" -Member $include -ErrorAction SilentlyContinue
-        Add-LocalGroupMember -Group "FSLogix Profile Include List" -Member $include -ErrorAction SilentlyContinue
+        Add-LocalGroupMember -Group "FSLogix ODFC Include List" -Member $include -ErrorAction Stop
+        Add-LocalGroupMember -Group "FSLogix Profile Include List" -Member $include -ErrorAction Stop
 
     } catch {
         $ErrorActionPreference = 'Continue'
