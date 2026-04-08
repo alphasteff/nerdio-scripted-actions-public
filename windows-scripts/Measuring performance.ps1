@@ -259,7 +259,7 @@ Try {
         & "$InstallDirectory\$FolderName\$ScriptName" @ScriptArguemts
     }
 } catch {
-    $_ | Out-File "$InstallDirectory\ERRORS.log"
+    $_.Exception.Message | Out-File "$InstallDirectory\ERRORS.log"
 }
 
 # Zip the Log Directory

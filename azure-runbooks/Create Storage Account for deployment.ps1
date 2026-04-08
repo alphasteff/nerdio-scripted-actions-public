@@ -68,7 +68,7 @@ try {
     $Output = "{`"name`":`"$StorageAccountName`",`"resourceGroup`":`"$ResourceGroupName`",`"subscriptionid`":`"$SubscriptionId`",`"container`":`"$DeploymentContainerName`"}"
 } catch {
     $ErrorActionPreference = 'Continue'
-    Write-Output "Encountered error. $_"
+    Write-Output "Encountered error: $($_.Exception.Message)"
     Write-Output "Rolling back changes"
 
     if ($storageAccount) {

@@ -41,7 +41,7 @@ If (![string]::IsNullOrEmpty($exclude)) {
 
     } catch {
         $ErrorActionPreference = 'Continue'
-        Write-Output "Encountered error. $_"
+        Write-Output "Encountered error: $($_.Exception.Message)"
         Throw $_
     }
     Write-Output ("Add users to Exclude Groups: success")
@@ -54,7 +54,7 @@ If (![string]::IsNullOrEmpty($include)) {
         Remove-LocalGroupMember -Group "FSLogix Profile Include List" -Member @('NT AUTHORITY\Everyone') -ErrorAction SilentlyContinue
     } catch {
         $ErrorActionPreference = 'Continue'
-        Write-Output "Encountered error. $_"
+        Write-Output "Encountered error: $($_.Exception.Message)"
         Throw $_
     }
     Write-Output ("Remove users from Include Groups: success")
@@ -66,7 +66,7 @@ If (![string]::IsNullOrEmpty($include)) {
 
     } catch {
         $ErrorActionPreference = 'Continue'
-        Write-Output "Encountered error. $_"
+        Write-Output "Encountered error: $($_.Exception.Message)"
         Throw $_
     }
     Write-Output ("Add users to Include Groups: success")

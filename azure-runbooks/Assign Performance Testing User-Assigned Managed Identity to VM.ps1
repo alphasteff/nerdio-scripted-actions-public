@@ -37,10 +37,10 @@ try {
     #Assign the user-assigned managed identity.
     Write-Output "Assign user-assigned managed identity"
     $umidentity = Get-AzUserAssignedIdentity -ResourceGroupName $ManagedIdentity.resourcegroup -Name $ManagedIdentity.name -SubscriptionId $ManagedIdentity.subscriptionid
-    Write-Output ("umidentity = {0}" -f ($umidentity | Out-String))
+    Write-Output "umidentity name = $($umidentity.Name)"
 
     $vm = Get-AzVM -ResourceGroupName $AzureResourceGroupName -VM $AzureVMName
-    Write-Output ("VM = {0}" -f ($vm | Out-String))
+    Write-Output "VM name = $($vm.Name)"
 
     If ($vm.Identity.Type -eq 'SystemAssigned') {
         Write-Output ('System Assigned Identeity exists, add the User Assigned Identity.')
@@ -73,6 +73,6 @@ try {
     }
 } catch {
     $ErrorActionPreference = 'Continue'
-    Write-Output "Encountered error. $_"
+    Write-Output "Encountered error: $($_.Exception.Message)"
     Throw $_
 }
