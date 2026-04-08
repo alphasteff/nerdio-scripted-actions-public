@@ -25,8 +25,7 @@ Write-Output "Get Secure Variable for ManagedIdentityVariable and convert to JSO
 $ManagedIdentity = $SecureVars.$ManagedIdentityVariable | ConvertFrom-Json
 
 If ([string]::IsNullOrEmpty($ManagedIdentity.name)) {
-    Write-Output "ManagedIdentityVariable is not a valid JSON object"
-    Exit
+    Throw "ManagedIdentityVariable is not a valid JSON object. Ensure the SecureVar contains valid JSON with a 'name' property."
 } Else {
     Write-Output ("Managed Identity Name: " + $ManagedIdentity.name)
 }

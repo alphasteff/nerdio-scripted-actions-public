@@ -53,7 +53,7 @@ If ($ManagedIdentityVariable -like "{*}") {
 
 If ([string]::IsNullOrEmpty($ManagedIdentity.name)) {
     Write-Output "ManagedIdentityVariable is not a valid JSON object"
-    Exit
+    Throw "ManagedIdentityVariable is not a valid JSON object. Ensure the SecureVar contains valid JSON with a 'name' property."
 } Else {
     Write-Output ("Managed Identity Name: " + $ManagedIdentity.name)
 }
@@ -68,7 +68,7 @@ If ($StorageAccountVariable -like "{*}") {
 
 If ([string]::IsNullOrEmpty($StorageAccount.name)) {
     Write-Output "StorageAccountVariable is not a valid JSON object"
-    Exit
+    Throw "StorageAccountVariable is not a valid JSON object. Ensure the SecureVar contains valid JSON with a 'name' property."
 } Else {
     Write-Output ("Storage Account Name : " + $StorageAccount.name | Out-String)
 }
